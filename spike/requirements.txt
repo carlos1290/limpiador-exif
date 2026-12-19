@@ -1,0 +1,3 @@
+# Solo para el spike de Fase 0 (fixtures + validacion). No va al bundle web.
+pillow==13.0.0
+piexif==1.1.3

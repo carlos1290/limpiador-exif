@@ -1,0 +1,26 @@
+{
+  "name": "limpiador-exif",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Quita la metadata de fotos arrastrándolas a la página y muestra el antes/después. 100% en el navegador.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "spike:fixtures": "python spike/make_fixtures.py",
+    "spike": "node spike/run-spike.mjs",
+    "spike:validate": "python spike/validate.py"
+  },
+  "dependencies": {
+    "exifreader": "^4.0.0"
+  },
+  "devDependencies": {
+    "jsdom": "^27.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Quitá la metadata (EXIF/GPS) de tus fotos arrastrándolas. 100% en tu navegador: no se sube nada a ningún servidor." />
+    <meta name="theme-color" content="#1f7a55" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="limpiador-exif — Quitá la metadata de tus fotos" />
+    <meta property="og:description" content="Arrastrá una foto, mirá su metadata oculta (GPS, cámara, fecha) y descargá una copia limpia. 100% en tu navegador." />
+    <meta property="og:image" content="./og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>limpiador-exif — Quitá la metadata de tus fotos</title>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="hero">
+        <div class="hero-top">
+          <p class="eyebrow">Herramienta gratuita · 100% en tu navegador</p>
+          <button id="theme-toggle" type="button" class="btn btn-ghost theme-toggle" aria-pressed="false" aria-label="Cambiar a tema oscuro" title="Cambiar tema">
+            <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+            <span class="theme-toggle-text">Tema</span>
+          </button>
+        </div>
+        <h1>Quitá la metadata oculta de tus fotos</h1>
+        <p class="lede">Arrastrá una imagen y mirá qué datos lleva adentro (cámara, fecha, ubicación GPS). Limpiála y descargá una copia sin metadata. <strong>Tus fotos nunca salen de tu dispositivo.</strong></p>
+      </header>
+
+      <main>
+        <section class="panel drop-panel" aria-labelledby="drop-title">
+          <h2 id="drop-title" class="sr-only">Elegir foto</h2>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Soltá una foto acá o hacé clic para elegir un archivo" aria-describedby="drop-hint">
+            <div class="drop-icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M12 3v13"/><path d="m7 8 5-5 5 5"/></svg>
+            </div>
+            <p class="drop-main"><span class="drop-strong">Arrastrá tu foto acá</span> o hacé clic para elegirla</p>
+            <p id="drop-hint" class="drop-hint">JPG, PNG o WebP. También podés pegar con <kbd>Ctrl</kbd>+<kbd>V</kbd>. No se sube a ningún servidor.</p>
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="sr-only" aria-label="Elegir una foto" />
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="work" class="panel work hidden" aria-labelledby="work-title">
+          <div class="work-head">
+            <div>
+              <p class="eyebrow" id="file-kind">Foto</p>
+              <h2 id="work-title" class="file-name">Sin archivo</h2>
+              <p id="file-meta" class="file-meta"></p>
+            </div>
+            <button id="reset-btn" type="button" class="btn btn-ghost">Elegir otra foto</button>
+          </div>
+
+          <div class="compare">
+            <article class="card" aria-labelledby="before-title">
+              <div class="card-head">
+                <h3 id="before-title">Antes</h3>
+                <span id="before-badge" class="badge">—</span>
+              </div>
+              <div class="preview-wrap">
+                <img id="preview" class="preview" alt="Vista previa de la foto original" />
+              </div>
+              <div id="before-table" class="meta-table"></div>
+            </article>
+
+            <article class="card" aria-labelledby="after-title">
+              <div class="card-head">
+                <h3 id="after-title">Después</h3>
+                <span id="after-badge" class="badge badge-muted">pendiente</span>
+              </div>
+              <div class="after-state" id="after-state">
+                <p class="after-placeholder" id="after-placeholder">Todavía no se limpió. Al limpiar vas a ver acá la verificación.</p>
+                <div id="after-table" class="meta-table"></div>
+                <p id="after-note" class="after-note"></p>
+              </div>
+            </article>
+          </div>
+
+          <div class="actions">
+            <button id="clean-btn" type="button" class="btn btn-primary">Limpiar metadata y descargar</button>
+            <p id="action-note" class="action-note">Se genera una copia limpia. Tu archivo original no se modifica.</p>
+          </div>
+        </section>
+
+        <section class="panel privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Privacidad, en claro</h2>
+          <ul class="privacy-list">
+            <li><strong>No se sube nada.</strong> La lectura y la limpieza pasan dentro de tu navegador. Podés comprobarlo en la pestaña Red/Network de las herramientas del navegador: no aparece ninguna subida de tu foto.</li>
+            <li><strong>Sin cuentas ni seguimiento.</strong> No pedimos registro y no usamos analytics de terceros.</li>
+            <li><strong>Qué se quita.</strong> Metadatos del archivo: EXIF (cámara, fecha, orientación), GPS, XMP/IPTC, comentarios y textos incrustados. La imagen en sí no se altera cuando es posible.</li>
+            <li><strong>Qué no cambia.</strong> El contenido visible de la foto sigue siendo la misma foto. Limpiar metadata no vuelve anónima la imagen en sí (rostros, lugares, matrículas, etc.).</li>
+          </ul>
+        </section>
+
+        <section class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Preguntas rápidas</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>¿Suben mis fotos a algún servidor?</summary>
+              <p>No. El archivo se lee y se limpia dentro de tu navegador. La copia limpia se genera en tu dispositivo y la descarga también.</p>
+            </details>
+            <details class="faq-item">
+              <summary>¿La foto pierde calidad?</summary>
+              <p>Normalmente no: quitamos los bloques de metadata y dejamos los píxeles intactos. La única excepción es cuando la foto trae una orientación guardada en el EXIF: para que no salga girada la re-codificamos, con una recompresión leve, y la app te lo avisa.</p>
+            </details>
+            <details class="faq-item">
+              <summary>¿Qué pasa si mi foto no tiene metadata?</summary>
+              <p>Te lo mostramos como “ya está limpia”. Igual podés descargar una copia procesada si querés.</p>
+            </details>
+            <details class="faq-item">
+              <summary>¿Funciona sin internet?</summary>
+              <p>Después de cargar la página una vez, el procesamiento es local. (El modo sin conexión total tipo app instalable puede llegar más adelante).</p>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p><span class="brand">limpiador-exif</span> · proyecto personal público · código abierto (MIT). Hecho para que cualquiera pueda verificar que no sube tus fotos.</p>
+      </footer>
+    </div>
+    <noscript>
+      <style>.drop-panel,.work{display:none!important}</style>
+      <p style="max-width:720px;margin:0 auto;padding:0 20px 24px;color:#8a2f24;font-family:system-ui,sans-serif;">
+        Esta herramienta necesita JavaScript para leer y limpiar la foto dentro de tu navegador. No se sube nada: todo el procesamiento es local.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

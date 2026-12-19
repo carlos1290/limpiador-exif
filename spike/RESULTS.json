@@ -1,0 +1,224 @@
+[
+  {
+    "file": "foto-gps.jpg",
+    "format": "jpeg",
+    "sizeBefore": 11457,
+    "sizeAfter": 10992,
+    "removed": [
+      "APP0/JFIF (puede llevar thumbnail)",
+      "APP1 EXIF/XMP",
+      "COM comentario"
+    ],
+    "before": {
+      "error": null,
+      "watched": {
+        "Make": "SpikeCam",
+        "Model": "Fixture-X100",
+        "Software": "limpiador-spike 1.0",
+        "DateTimeOriginal": "2024:05:17 10:30:45",
+        "ISOSpeedRatings": "200",
+        "FNumber": "f/2.8",
+        "ExposureTime": "1/125",
+        "FocalLength": "35 mm",
+        "Orientation": "top-left",
+        "GPSLatitude": 34.9058,
+        "GPSLongitude": 56.19179999999999,
+        "GPSAltitude": "150 m"
+      },
+      "groups": [
+        "file",
+        "jfif",
+        "exif",
+        "gps"
+      ],
+      "gpsGroupKeys": [
+        "Latitude",
+        "Longitude",
+        "Altitude"
+      ],
+      "sentinelsFound": [
+        "SpikeCam",
+        "Fixture-X100",
+        "SPIKE_",
+        "limpiador-spike"
+      ]
+    },
+    "after": {
+      "error": null,
+      "watched": {},
+      "groups": [
+        "file"
+      ],
+      "gpsGroupKeys": [],
+      "sentinelsFound": []
+    }
+  },
+  {
+    "file": "foto-rotada.jpg",
+    "format": "jpeg",
+    "sizeBefore": 11428,
+    "sizeAfter": 10992,
+    "removed": [
+      "APP0/JFIF (puede llevar thumbnail)",
+      "APP1 EXIF/XMP"
+    ],
+    "before": {
+      "error": null,
+      "watched": {
+        "Make": "SpikeCam",
+        "Model": "Fixture-X100",
+        "Software": "limpiador-spike 1.0",
+        "DateTimeOriginal": "2024:05:17 10:30:45",
+        "ISOSpeedRatings": "200",
+        "FNumber": "f/2.8",
+        "ExposureTime": "1/125",
+        "FocalLength": "35 mm",
+        "Orientation": "right-top",
+        "GPSLatitude": 34.9058,
+        "GPSLongitude": 56.19179999999999,
+        "GPSAltitude": "150 m"
+      },
+      "groups": [
+        "file",
+        "jfif",
+        "exif",
+        "gps"
+      ],
+      "gpsGroupKeys": [
+        "Latitude",
+        "Longitude",
+        "Altitude"
+      ],
+      "sentinelsFound": [
+        "SpikeCam",
+        "Fixture-X100",
+        "limpiador-spike"
+      ]
+    },
+    "after": {
+      "error": null,
+      "watched": {},
+      "groups": [
+        "file"
+      ],
+      "gpsGroupKeys": [],
+      "sentinelsFound": []
+    }
+  },
+  {
+    "file": "foto-gps.png",
+    "format": "png",
+    "sizeBefore": 3477,
+    "sizeAfter": 2897,
+    "removed": [
+      "tEXt",
+      "tEXt",
+      "tEXt",
+      "iTXt",
+      "eXIf"
+    ],
+    "before": {
+      "error": null,
+      "watched": {
+        "Make": "SpikeCam",
+        "Model": "Fixture-X100",
+        "Software": "limpiador-spike 1.0",
+        "DateTimeOriginal": "2024:05:17 10:30:45",
+        "ISOSpeedRatings": "200",
+        "FNumber": "f/2.8",
+        "ExposureTime": "1/125",
+        "FocalLength": "35 mm",
+        "Orientation": "top-left",
+        "GPSLatitude": 34.9058,
+        "GPSLongitude": 56.19179999999999,
+        "GPSAltitude": "150 m"
+      },
+      "groups": [
+        "exif",
+        "png",
+        "pngFile",
+        "pngText",
+        "gps",
+        "file"
+      ],
+      "gpsGroupKeys": [
+        "Latitude",
+        "Longitude",
+        "Altitude"
+      ],
+      "sentinelsFound": [
+        "SpikeCam",
+        "Fixture-X100",
+        "SPIKE_",
+        "limpiador-spike"
+      ]
+    },
+    "after": {
+      "error": null,
+      "watched": {},
+      "groups": [
+        "png",
+        "pngFile",
+        "file"
+      ],
+      "gpsGroupKeys": [],
+      "sentinelsFound": []
+    }
+  },
+  {
+    "file": "foto-gps.webp",
+    "format": "webp",
+    "sizeBefore": 5228,
+    "sizeAfter": 4578,
+    "removed": [
+      "EXIF",
+      "XMP "
+    ],
+    "animatedWebp": false,
+    "before": {
+      "error": null,
+      "watched": {
+        "Make": "SpikeCam",
+        "Model": "Fixture-X100",
+        "Software": "limpiador-spike 1.0",
+        "DateTimeOriginal": "2024:05:17 10:30:45",
+        "ISOSpeedRatings": "200",
+        "FNumber": "f/2.8",
+        "ExposureTime": "1/125",
+        "FocalLength": "35 mm",
+        "Orientation": "top-left",
+        "GPSLatitude": 34.9058,
+        "GPSLongitude": 56.19179999999999,
+        "GPSAltitude": "150 m"
+      },
+      "groups": [
+        "exif",
+        "xmp",
+        "riff",
+        "gps",
+        "file"
+      ],
+      "gpsGroupKeys": [
+        "Latitude",
+        "Longitude",
+        "Altitude"
+      ],
+      "sentinelsFound": [
+        "SpikeCam",
+        "Fixture-X100",
+        "SPIKE_",
+        "limpiador-spike"
+      ]
+    },
+    "after": {
+      "error": null,
+      "watched": {},
+      "groups": [
+        "riff",
+        "file"
+      ],
+      "gpsGroupKeys": [],
+      "sentinelsFound": []
+    }
+  }
+]
